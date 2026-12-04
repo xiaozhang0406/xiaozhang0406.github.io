@@ -51,6 +51,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .hero-scroll { display: inline-block; font-size: 48px; color: #7880d1; line-height: 1; animation: up-down 4s infinite; }
 .ContentContainer { scroll-margin-top: 84px; padding-bottom: 90px; }
 .ContentContainer .TopArticle { height: 440px; max-width: 1160px; }
+.ContentContainer .TopArticle .Top { width: max-content; min-width: 80px; height: 32px; padding: 0 14px; white-space: nowrap; font-size: 14px; line-height: 1; }
 .ContentContainer .TopArticle .topContent { padding: 40px; }
 .ContentContainer .TopArticle .contentTitle { font-size: 30px; margin: 16px 0 25px; }
 .ContentContainer .TopArticle .topContent p { text-indent: 0; line-height: 1.8; }
