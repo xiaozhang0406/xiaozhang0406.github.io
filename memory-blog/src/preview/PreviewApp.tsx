@@ -25,7 +25,9 @@ function Layout() {
     const pathname = decodeURIComponent(location.pathname);
     const article = articles.find(item => pathname === `/posts/${item.id}/` || pathname === `/article/${item.id}`);
     const page = pathname.startsWith('/archives') || pathname.startsWith('/times') ? '归档' : pathname.startsWith('/link') || pathname.startsWith('/friends') ? '友人链' : pathname.startsWith('/about') ? '关于我' : '';
-    document.title = `${article?.title || page || site.name} · ${article || page ? site.name : 'Memory'}`;
+    document.title = pathname === '/'
+      ? 'Yarinaoshi的个人技术分享'
+      : `${article?.title || page || site.name} · ${article || page ? site.name : 'Memory'}`;
   }, [location.pathname]);
   return <ConfigProvider theme={{ algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { colorPrimary: '#7880d1', borderRadius: 12 } }}>
     <div className={`frontRoot${isDark ? ' frontDark' : ''}`} style={{ '--memory-background': `url("${asset(pageBackground(location.pathname))}")` } as React.CSSProperties}>
