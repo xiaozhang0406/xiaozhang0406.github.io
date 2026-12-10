@@ -21,7 +21,7 @@ async function collect(directory, prefix = '') {
 }
 await collect(output);
 const titles = {
-  '/': 'Yarinaoshi · Memory', '/about/': '关于我', '/archives/': '归档', '/times/': '归档',
+  '/': 'Yarinaoshi的个人技术分享', '/about/': '关于我', '/archives/': '归档', '/times/': '归档',
   '/link/': '友人链', '/friends/': '友人链', '/categories/': '分类', '/tags/': '标签'
 };
 for (const [url, title] of Object.entries(titles)) routes.set(url, { title, description: content.site.description });
