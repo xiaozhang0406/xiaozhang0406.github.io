@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import matter from 'gray-matter';
+import yaml from 'js-yaml';
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url));
 const generated = JSON.parse(await readFile(path.join(appRoot, 'src/preview/content.generated.json'), 'utf8'));
@@ -22,7 +23,13 @@ for (const id of hiddenIds) assert.ok(!generated.articles.some(article => articl
 assert.equal(generated.site.name, 'Yarinaoshi');
 assert.equal(generated.site.github, 'https://github.com/xiaozhang0406');
 assert.equal(generated.site.email, 'xiaozhang0406@proton.me');
-assert.equal(generated.friends.length, 5);
+const friendGroups = yaml.load(await readFile(path.join(appRoot, '../source/_data/link.yml'), 'utf8'));
+const expectedUrls = (friendGroups || [])
+  .filter(group => group.class_name === '友情链接')
+  .flatMap(group => group.link_list || [])
+  .map(friend => friend.link)
+  .filter(url => url !== generated.site.blog);
+assert.deepEqual(generated.friends.map(friend => friend.url).sort(), expectedUrls.sort());
 const originalReview = matter(await readFile(path.join(postRoot, '2026-7-31-A-surver-command.md'), 'utf8')).content;
 assert.equal(generated.articles.find(article => article.id === '2026-7-31-A-surver-command').content, originalReview);
 assert.ok(originalReview.includes('<details>'));
